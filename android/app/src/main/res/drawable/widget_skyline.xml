@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dome and the leaning Al-Hadba minaret, the same skyline as in the app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="64dp"
+    android:viewportWidth="160"
+    android:viewportHeight="64">
+    <path android:fillColor="#66070C20" android:pathData="M0,52h160v12h-160z M14,52a12,12 0,0 1,24 0z M60,52a9,9 0,0 1,18 0z M118,52a14,14 0,0 1,28 0z" />
+    <path android:fillColor="#CC070C20" android:pathData="M0,58h160v6h-160z M24,64v-14h36v14z M30,50c-4,-10 6,-12 12,-20c6,8 16,10 12,20z M41.5,30h1v-6h-1z" />
+    <path android:fillColor="#CC070C20" android:pathData="M120,64c1,-14 3,-28 7,-40l6,0.6c-2,13 -2,26 -2,39.4z M124,24h12v-3h-12z M127,21l1,-5h5l1,5z M130.5,13.5m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+</vector>

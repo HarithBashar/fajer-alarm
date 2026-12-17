@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">منبّه الفجر</string>
+    <string name="share_label">حفظ كصوت منبّه</string>
+    <string name="channel_alarm">المنبّهات أثناء الرنين</string>
+    <string name="stop">إيقاف</string>
+    <string name="widget_prayer_description">الصلاة القادمة مع العدّ التنازلي</string>
+    <string name="widget_alarms_description">المنبّهات القادمة</string>
+    <string name="widget_both_description">الصلاة القادمة والمنبّهات معًا</string>
+    <string name="widget_prayer_name">الصلاة القادمة</string>
+    <string name="widget_alarms_name">المنبّهات</string>
+    <string name="widget_both_name">الصلاة والمنبّهات</string>
+</resources>

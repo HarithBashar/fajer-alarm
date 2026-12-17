@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ids are shared by the three sizes; FajerWidget.kt hides what a size or mode does not show. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:id="@+id/prayer_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        
+        android:orientation="vertical">
+        <TextView android:id="@+id/label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" />
+        <TextView android:id="@+id/prayer_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFE8C274" android:textSize="18sp" android:textStyle="bold" android:maxLines="1" />
+        <Chronometer android:id="@+id/countdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF" android:textSize="44sp" android:fontFamily="sans-serif-light"
+            android:countDown="true" android:maxLines="1" />
+        <TextView android:id="@+id/prayer_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#B3FFFFFF" android:textSize="13sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/times_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/cell0" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_chip"
+            android:gravity="center" android:orientation="vertical" android:paddingVertical="6dp">
+            <TextView android:id="@+id/cell0_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/cell0_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cell1" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_chip"
+            android:gravity="center" android:orientation="vertical" android:paddingVertical="6dp">
+            <TextView android:id="@+id/cell1_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/cell1_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cell2" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_chip"
+            android:gravity="center" android:orientation="vertical" android:paddingVertical="6dp">
+            <TextView android:id="@+id/cell2_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/cell2_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cell3" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_chip"
+            android:gravity="center" android:orientation="vertical" android:paddingVertical="6dp">
+            <TextView android:id="@+id/cell3_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/cell3_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cell4" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_chip"
+            android:gravity="center" android:orientation="vertical" android:paddingVertical="6dp">
+            <TextView android:id="@+id/cell4_name" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFFF" android:textSize="11sp" android:maxLines="1" />
+            <TextView android:id="@+id/cell4_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/alarm_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical">
+        <TextView android:id="@+id/alarms_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFE8C274" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        <LinearLayout android:id="@+id/alarm0" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/alarm0_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-light" android:maxLines="1" />
+            <TextView android:id="@+id/alarm0_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/alarm1" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/alarm1_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-light" android:maxLines="1" />
+            <TextView android:id="@+id/alarm1_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/alarm2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/alarm2_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-light" android:maxLines="1" />
+            <TextView android:id="@+id/alarm2_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/alarm3" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/alarm3_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-light" android:maxLines="1" />
+            <TextView android:id="@+id/alarm3_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

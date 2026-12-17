@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fajer Alarm</string>
+    <string name="share_label">Save as alarm sound</string>
+    <string name="channel_alarm">Ringing alarms</string>
+    <string name="stop">Stop</string>
+    <string name="widget_prayer_description">Next prayer: a countdown to the next prayer</string>
+    <string name="widget_alarms_description">Alarms: your coming alarms</string>
+    <string name="widget_both_description">Prayer and alarms together</string>
+    <string name="widget_prayer_name">Next prayer</string>
+    <string name="widget_alarms_name">Alarms</string>
+    <string name="widget_both_name">Prayer and alarms</string>
+</resources>
