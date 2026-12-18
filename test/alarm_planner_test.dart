@@ -32,6 +32,17 @@ void main() {
     expect(jan1[Prayer.asr], 14 * 60 + 45);
   });
 
+  test('Duhok has its own times for every day, and they differ from Mosul', () async {
+    final duhok = await PrayerTimesService.load('duhok');
+    for (var day = DateTime.utc(2028); day.year == 2028; day = day.add(const Duration(days: 1))) {
+      expect(() => duhok.timesFor(day), returnsNormally);
+    }
+    final june15 = duhok.timesFor(DateTime(2031, 6, 15));
+    expect(june15[Prayer.fajr], 2 * 60 + 52);
+    expect(june15[Prayer.isha], 20 * 60 + 59);
+    expect(june15[Prayer.fajr], isNot(times.timesFor(DateTime(2031, 6, 15))[Prayer.fajr]));
+  });
+
   test('a Fajr alarm rings ten minutes before Fajr in Baghdad time', () {
     const alarm = Alarm(id: 1, prayer: Prayer.fajr);
     final from = tz.TZDateTime(times.location, 2027, 3, 10, 12);

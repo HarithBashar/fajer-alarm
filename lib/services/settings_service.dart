@@ -72,6 +72,11 @@ class SettingsService extends ChangeNotifier {
     save();
   }
 
+  void setCity(String id) {
+    cityId = id;
+    save();
+  }
+
   void setTheme(String value) {
     theme = value;
     save();

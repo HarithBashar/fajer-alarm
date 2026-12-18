@@ -264,7 +264,13 @@ class Strings {
   String get light => pick('فاتح', 'Light');
   String get dark => pick('داكن', 'Dark');
   String get city => pick('المدينة', 'City');
-  String get cityHint => pick('ستُضاف مدن أخرى لاحقًا', 'More cities are coming');
+  String get cityHint =>
+      pick('تتغير المواقيت والمنبّهات والودجت حسب المدينة', 'Prayer times, alarms and widgets follow the city');
+  String get chooseCity => pick('اختر مدينتك', 'Choose your city');
+  String get cityNote => pick(
+    'التطبيق لا يستخدم الموقع الجغرافي أبدًا. اختر أقرب مدينة إليك وتُضاف مدن أخرى لاحقًا.',
+    'The app never uses your location. Pick the nearest city; more are coming.',
+  );
   String get sounds => pick('الأصوات', 'Sounds');
   String get openAtLogin => pick('التشغيل مع بدء الجهاز', 'Open at login');
   String get desktopNote => pick(

@@ -70,13 +70,13 @@ Widgets are built inline, top to bottom, inside `build`, with a short `// sectio
 
 ## إضافة مدينة · Adding a city
 
-1. Create `assets/data/prayer_times_<city>.json` with the same shape as `prayer_times_mosul.json`: times keyed by `MM-dd` in 24 hour `HH:mm`, the same every year, `02-29` included.
+1. Type the timetable into `tool/timetables/<city>.txt` (see `duhok.txt`) and run `python3 tool/build_prayer_times.py <city>`. It writes `assets/data/prayer_times_<city>.json`, keyed by `MM-dd`, and refuses a table with a missing day, times out of order, or a jump of more than 3 minutes between two days.
 2. Add the city to `assets/data/cities.json` with its time zone, coordinates (for the qibla) and magnetic declination.
 3. Run `flutter test`: the tests check that every day of a leap year has times.
 
 ## المصادر والحقوق · Sources and rights
 
-- Mosul prayer times: transcribed from the timetable supplied by the project owner.
+- Mosul and Duhok prayer times: transcribed from the timetables supplied by the project owner.
 - Adhkar: *Hisn al-Muslim* by Saeed bin Ali bin Wahf Al-Qahtani. `tool/build_adhkar.py` documents the only changes made: brackets removed, the evening wording and repeat notes split out, and one repeat count corrected to match its own text.
 - The two Fajr sounds in `assets/sounds/fajr_*.mp3` were supplied by the project owner.
 - The five tones are synthesised by `tool/build_tones.py` and are part of this project.

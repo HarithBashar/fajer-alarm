@@ -95,9 +95,14 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                   AppRow(
                     title: strings.city,
                     subtitle: strings.cityHint,
-                    trailing: Text(
-                      '${app.times.city.name[strings.language]}${strings.isArabic ? '، ' : ', '}${app.times.city.country[strings.language]}',
-                      style: TextStyle(color: colors.dim),
+                    onTap: chooseCity,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(app.times.city.name[strings.language]!, style: TextStyle(color: colors.dim)),
+                        const SizedBox(width: 6),
+                        const ForwardArrow(),
+                      ],
                     ),
                   ),
                   const RowDivider(),
@@ -190,6 +195,15 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     );
   }
 
+  Future<void> chooseCity() async {
+    final id = await openPanel<String>(context, height: 520, builder: (context) => const CityPicker());
+    if (id == null || id == app.times.city.id) return;
+    await app.times.selectCity(id);
+    app.settings.setCity(id);
+    // Alarms follow the new times, and the widgets are sent them again.
+    await app.alarms.reschedule();
+  }
+
   Future<void> testRing() async {
     final at = DateTime.now().add(const Duration(minutes: 1));
     final alarm = Alarm(id: app.alarms.newId, hour: at.hour, minute: at.minute, days: const {}, label: 'Test');
@@ -216,5 +230,53 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+}
+
+/// The cities the app has timetables for. Nothing here uses the location.
+class CityPicker extends StatelessWidget {
+  const CityPicker({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = Strings.of(context);
+    final colors = AppColors.of(context);
+    return PanelPage(
+      title: strings.chooseCity,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          // cities
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final (i, city) in app.times.cities.indexed) ...[
+                  if (i > 0) const RowDivider(),
+                  AppRow(
+                    leading: Icon(AppIcons.qibla, color: colors.gold, size: 20),
+                    title: city.name[strings.language]!,
+                    subtitle: city.country[strings.language],
+                    trailing: AnimatedScale(
+                      scale: city.id == app.times.city.id ? 1 : 0,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutBack,
+                      child: Icon(AppIcons.check, color: colors.gold),
+                    ),
+                    onTap: () => Navigator.pop(context, city.id),
+                  ),
+                ],
+              ],
+            ),
+          ),
+
+          // note
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 16, 8, 0),
+            child: Text(strings.cityNote, style: TextStyle(color: colors.dim, fontSize: 13, height: 1.6)),
+          ),
+        ],
+      ),
+    );
   }
 }

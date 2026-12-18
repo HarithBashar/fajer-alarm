@@ -14,5 +14,21 @@
     "longitude": 43.119,
     "times": "assets/data/prayer_times_mosul.json",
     "declination": 5.7
+  },
+  {
+    "id": "duhok",
+    "name": {
+      "ar": "دهوك",
+      "en": "Duhok"
+    },
+    "country": {
+      "ar": "العراق",
+      "en": "Iraq"
+    },
+    "timezone": "Asia/Baghdad",
+    "latitude": 36.867,
+    "longitude": 42.948,
+    "times": "assets/data/prayer_times_duhok.json",
+    "declination": 5.6
   }
 ]
