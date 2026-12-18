@@ -105,3 +105,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# audioplayers_darwin 6.5.0 does not compile with Xcode 27; see third_party/audioplayers_darwin/README.md.
+dependency_overrides:
+  audioplayers_darwin:
+    path: third_party/audioplayers_darwin

@@ -6,7 +6,7 @@ require 'xcodeproj'
 project = Xcodeproj::Project.open('ios/Runner.xcodeproj')
 runner = project.targets.find { |t| t.name == 'Runner' }
 team = runner.build_configurations.first.build_settings['DEVELOPMENT_TEAM']
-bundle = 'dev.harith.fajeralarm.fajerAlarm'
+bundle = 'dev.harith.fajeralarm'
 
 def group_for(project, path)
   project.main_group.find_subpath(path, true).tap { |g| g.set_source_tree('<group>'); g.set_path(path) }
@@ -91,7 +91,7 @@ puts 'iOS project updated'
 project = Xcodeproj::Project.open('ios/Runner.xcodeproj')
 runner = project.targets.find { |t| t.name == 'Runner' }
 team = runner.build_configurations.first.build_settings['DEVELOPMENT_TEAM']
-widgets = extension_target(project, runner, 'FajerWidgets', 'dev.harith.fajeralarm.fajerAlarm.FajerWidgets', team, '17.0')
+widgets = extension_target(project, runner, 'FajerWidgets', 'dev.harith.fajeralarm.FajerWidgets', team, '17.0')
 widgets.build_configurations.each do |c|
   c.build_settings['PRODUCT_NAME'] = '$(TARGET_NAME)'
   c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
