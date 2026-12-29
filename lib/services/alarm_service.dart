@@ -4,6 +4,7 @@ import '../l10n/strings.dart';
 import '../models/alarm.dart';
 import '../models/prayer.dart';
 import 'alarm_planner.dart';
+import 'hijri.dart';
 import 'json_store.dart';
 import 'native_bridge.dart';
 import 'settings_service.dart';
@@ -106,8 +107,22 @@ class AlarmService extends ChangeNotifier {
           'at': ring.at.millisecondsSinceEpoch,
         },
     ];
+    final hijri = Hijri(settings.hijriOffset);
     return {
       'language': strings.language,
+      // The Hijri date of each coming day, picked by the widget at midnight.
+      'hijri': [
+        for (var day = 0; day < 8; day++)
+          () {
+            final date = DateTime(now.year, now.month, now.day + day);
+            final value = hijri.of(date);
+            return {
+              'date': '${date.year}-${'${date.month}'.padLeft(2, '0')}-${'${date.day}'.padLeft(2, '0')}',
+              'text': strings.hijriDate(value),
+              'short': strings.hijriShort(value),
+            };
+          }(),
+      ],
       'city': times.city.name[strings.language],
       'nextPrayer': strings.nextPrayer,
       'noAlarms': strings.noAlarms,

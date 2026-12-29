@@ -8,6 +8,7 @@ import WidgetKit
 struct WidgetPayload: Decodable {
   struct Prayer: Decodable, Hashable { let name: String; let at: Double; let time: String }
   struct Alarm: Decodable, Hashable { let title: String; let time: String; let days: String; let at: Double }
+  struct Hijri: Decodable, Hashable { let date: String; let text: String; let short: String }
 
   let language: String
   let city: String?
@@ -16,6 +17,8 @@ struct WidgetPayload: Decodable {
   let alarmsTitle: String
   let prayers: [Prayer]
   let alarms: [Alarm]
+  /// Missing in data saved by older versions.
+  var hijri: [Hijri]? = nil
 
   static func load() -> WidgetPayload? {
     guard let data = SharedStore.defaults.data(forKey: "widget") else { return nil }
@@ -70,6 +73,15 @@ struct FajerEntry: TimelineEntry {
     return Array(payload.prayers[start..<min(start + 5, payload.prayers.count)])
   }
 
+  /// The Hijri date of the entry's day.
+  var hijri: WidgetPayload.Hijri? {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.dateFormat = "yyyy-MM-dd"
+    let today = formatter.string(from: date)
+    return payload?.hijri?.first { $0.date == today }
+  }
+
   var alarms: [WidgetPayload.Alarm] {
     payload?.alarms.filter { $0.at / 1000 > date.timeIntervalSince1970 } ?? []
   }
@@ -89,8 +101,10 @@ struct Provider: AppIntentTimelineProvider {
   func timeline(for configuration: ContentIntent, in context: Context) async -> Timeline<FajerEntry> {
     let payload = WidgetPayload.load()
     let now = Date()
-    let moments = ((payload?.prayers.map(\.at) ?? []) + (payload?.alarms.map(\.at) ?? []))
-      .map { Date(timeIntervalSince1970: $0 / 1000 + 1) }
+    // Midnights too, so the Hijri date turns over.
+    let midnights = (1...3).compactMap { Calendar.current.date(byAdding: .day, value: $0, to: Calendar.current.startOfDay(for: now)) }
+    let moments = (((payload?.prayers.map(\.at) ?? []) + (payload?.alarms.map(\.at) ?? []))
+      .map { Date(timeIntervalSince1970: $0 / 1000 + 1) } + midnights)
       .filter { $0 > now }
       .sorted()
       .prefix(30)
@@ -112,6 +126,11 @@ struct FajerWidgetView: View {
   var body: some View {
     let rtl = entry.payload?.language != "en"
     let content = entry.content
+    VStack(alignment: .leading, spacing: 4) {
+    // hijri date, on the wider sizes
+    if family != .systemSmall, let hijri = entry.hijri {
+      Text(hijri.text).font(.caption2.weight(.semibold)).foregroundStyle(gold.opacity(0.9)).lineLimit(1)
+    }
     Group {
       switch (family, content) {
       // 2x2
@@ -156,6 +175,7 @@ struct FajerWidgetView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       }
     }
+    }
     .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
     .containerBackground(for: .widget) {
       // night sky over the Mosul skyline
@@ -172,12 +192,16 @@ struct FajerWidgetView: View {
 
 /// The next prayer with a live countdown.
 struct PrayerHeader: View {
+  @Environment(\.widgetFamily) private var family
   let entry: FajerEntry
   let size: CGFloat
 
   var body: some View {
     VStack(alignment: .leading, spacing: 1) {
-      Text([entry.payload?.nextPrayer, entry.payload?.city].compactMap { $0 }.joined(separator: " · "))
+      Text(
+        family == .systemSmall && entry.hijri != nil
+          ? entry.hijri!.short
+          : [entry.payload?.nextPrayer, entry.payload?.city].compactMap { $0 }.joined(separator: " · "))
         .font(.caption2).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
       if let next = entry.nextPrayer {
         Text(next.name).font(.headline).foregroundStyle(gold)

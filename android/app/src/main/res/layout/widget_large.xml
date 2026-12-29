@@ -8,6 +8,10 @@
     android:orientation="vertical"
     android:padding="18dp">
 
+    <TextView android:id="@+id/hijri" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" android:textColor="#FFE8C274" android:textSize="11sp" android:maxLines="1"
+        android:alpha="0.9" />
+
     <LinearLayout
         android:id="@+id/prayer_block"
         android:layout_width="match_parent"

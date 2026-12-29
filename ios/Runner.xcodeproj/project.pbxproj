@@ -18,11 +18,13 @@
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		84083790C7FF798EEAAFDFAF /* adhan_haram_1.caf in Resources */ = {isa = PBXBuildFile; fileRef = 33130D6868E268CCBF961E50 /* adhan_haram_1.caf */; };
 		8C8A8831D320F02388BF099C /* AlarmKitScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB90F705B25AF33920E5A372 /* AlarmKitScheduler.swift */; };
 		9110A8C1D80EB3735C2785B4 /* FajerWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7AC41E26BD0DF68214D3ACF5 /* FajerWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		98BC37ADA5C4DDFA0F856163 /* adhan_haram_2.caf in Resources */ = {isa = PBXBuildFile; fileRef = 168E12E2F8A41E62E54EF291 /* adhan_haram_2.caf */; };
 		A5BB073AC1546B5850EC15E2 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D916D06879218F213CEEB160 /* InfoPlist.strings */; };
 		B5B7ED445D7150FF68000B4C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C4664173E35C99FC432D255 /* Foundation.framework */; };
 		CF208730154D28C4FB479611 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DB45E8DFC276390768D80942 /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -85,8 +87,10 @@
 		02072B25E1EF282B34CCAC0B /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		168E12E2F8A41E62E54EF291 /* adhan_haram_2.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = adhan_haram_2.caf; sourceTree = "<group>"; };
 		1C4664173E35C99FC432D255 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		2B9DA68576E40DB36B07FCAE /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		33130D6868E268CCBF961E50 /* adhan_haram_1.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = adhan_haram_1.caf; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
@@ -252,6 +256,8 @@
 				965F271EDED1BD87364AFEDA /* FajerNative.swift */,
 				BB90F705B25AF33920E5A372 /* AlarmKitScheduler.swift */,
 				D916D06879218F213CEEB160 /* InfoPlist.strings */,
+				33130D6868E268CCBF961E50 /* adhan_haram_1.caf */,
+				168E12E2F8A41E62E54EF291 /* adhan_haram_2.caf */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -421,6 +427,8 @@
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				A5BB073AC1546B5850EC15E2 /* InfoPlist.strings in Resources */,
+				84083790C7FF798EEAAFDFAF /* adhan_haram_1.caf in Resources */,
+				98BC37ADA5C4DDFA0F856163 /* adhan_haram_2.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

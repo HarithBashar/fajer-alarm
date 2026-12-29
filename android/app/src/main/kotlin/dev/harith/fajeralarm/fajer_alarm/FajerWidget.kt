@@ -64,12 +64,20 @@ abstract class FajerWidget : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.root, open)
 
+        // hijri date: its own line on the wider sizes, the label on the small one
+        val hijri = data.hijriToday()
+        if (layout != R.layout.widget_small) {
+            views.setViewVisibility(R.id.hijri, if (hijri == null) View.GONE else View.VISIBLE)
+            views.setTextViewText(R.id.hijri, hijri?.optString("text"))
+        }
+
         // next prayer
         val showPrayer = mode != Mode.ALARMS
         views.setViewVisibility(R.id.prayer_block, if (showPrayer) View.VISIBLE else View.GONE)
         val next = data.nextPrayer()
         if (showPrayer && next != null) {
-            views.setTextViewText(R.id.label, "${data.nextLabel} · ${data.city}")
+            val small = layout == R.layout.widget_small && hijri != null
+            views.setTextViewText(R.id.label, if (small) hijri!!.optString("short") else "${data.nextLabel} · ${data.city}")
             views.setTextViewText(R.id.prayer_name, next.getString("name"))
             views.setTextViewText(R.id.prayer_time, next.getString("time"))
             val left = next.getLong("at") - System.currentTimeMillis()
@@ -137,9 +145,15 @@ abstract class FajerWidget : AppWidgetProvider() {
             }
         }
 
-        /** Wakes the widgets when the shown prayer has passed. */
+        /** Wakes the widgets when the shown prayer has passed, or at midnight for the new date. */
         private fun scheduleRefresh(context: Context) {
             val next = WidgetData.load(context).nextPrayer() ?: return
+            val midnight = java.util.Calendar.getInstance().apply {
+                add(java.util.Calendar.DAY_OF_YEAR, 1)
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 30)
+            }.timeInMillis
             val intent = PendingIntent.getBroadcast(
                 context,
                 9,
@@ -147,7 +161,7 @@ abstract class FajerWidget : AppWidgetProvider() {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             context.getSystemService(AlarmManager::class.java)
-                .setWindow(AlarmManager.RTC, next.getLong("at") + 1000, 60_000, intent)
+                .setWindow(AlarmManager.RTC, minOf(next.getLong("at") + 1000, midnight), 60_000, intent)
         }
     }
 }
@@ -181,6 +195,12 @@ class WidgetData(private val json: JSONObject) {
     private fun list(key: String): List<JSONObject> {
         val array = json.optJSONArray(key) ?: JSONArray()
         return (0 until array.length()).map { array.getJSONObject(it) }
+    }
+
+    /** Today's Hijri date, as Dart wrote it for each coming day. */
+    fun hijriToday(): JSONObject? {
+        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        return list("hijri").firstOrNull { it.optString("date") == today }
     }
 
     fun nextPrayer(): JSONObject? = prayers.firstOrNull { it.getLong("at") > System.currentTimeMillis() }

@@ -32,6 +32,11 @@ class AppIcons {
       pick(CupertinoIcons.flame_fill, Icons.local_fire_department, fluent.FluentIcons.lightning_bolt);
   static IconData get star => pick(CupertinoIcons.star_fill, Icons.star, fluent.FluentIcons.favorite_star_fill);
   static IconData get bell => pick(CupertinoIcons.bell_fill, Icons.notifications, fluent.FluentIcons.ringer);
+  static IconData get calendar => pick(CupertinoIcons.calendar, Icons.calendar_month, fluent.FluentIcons.calendar);
+  static IconData get sunrise => pick(CupertinoIcons.sunrise, Icons.wb_sunny_outlined, fluent.FluentIcons.sunny);
+  static IconData get tasbih =>
+      pick(CupertinoIcons.circle_grid_hex_fill, Icons.blur_circular, fluent.FluentIcons.circle_ring);
+  static IconData get moon => pick(CupertinoIcons.moon_fill, Icons.dark_mode, fluent.FluentIcons.clear_night);
   static IconData get restart => pick(CupertinoIcons.refresh, Icons.refresh, fluent.FluentIcons.refresh);
 
   // Chevrons for rows that open something. They are picked by direction in

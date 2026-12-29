@@ -11,7 +11,6 @@ import '../widgets/page_frame.dart';
 
 const String developerSite = 'https://harithx.dev';
 const String developerGitHub = 'https://github.com/HarithBashar';
-const String sourceRepository = 'https://github.com/HarithBashar/fajer-alarm';
 
 /// The app, its version, its developer, and how it treats the user's data.
 class AboutScreen extends StatefulWidget {
@@ -147,36 +146,10 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ),
 
-            // project
-            SectionTitle(strings.project),
-            Reveal(
-              index: 2,
-              child: AppCard(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Column(
-                  children: [
-                    AppRow(
-                      title: strings.sourceCode,
-                      subtitle: 'github.com/HarithBashar/fajer-alarm',
-                      trailing: const ForwardArrow(),
-                      onTap: () => open(sourceRepository),
-                    ),
-                    const RowDivider(),
-                    AppRow(
-                      title: strings.license,
-                      trailing: Text('MIT', style: TextStyle(color: colors.dim)),
-                    ),
-                    const RowDivider(),
-                    AppRow(title: strings.openSourceLicenses, trailing: const ForwardArrow(), onTap: showLicenses),
-                  ],
-                ),
-              ),
-            ),
-
             // privacy
             SectionTitle(strings.privacy),
             Reveal(
-              index: 3,
+              index: 2,
               child: AppCard(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -194,7 +167,7 @@ class _AboutScreenState extends State<AboutScreen> {
             // acknowledgements
             SectionTitle(strings.acknowledgements),
             Reveal(
-              index: 4,
+              index: 3,
               child: AppCard(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(
@@ -207,6 +180,16 @@ class _AboutScreenState extends State<AboutScreen> {
                     AppRow(
                       leading: Icon(AppIcons.prayer(.fajr), color: colors.gold, size: 20),
                       title: strings.timesSource,
+                    ),
+                    const RowDivider(),
+                    AppRow(
+                      leading: Icon(AppIcons.bell, color: colors.gold, size: 20),
+                      title: strings.adhanSource,
+                    ),
+                    const RowDivider(),
+                    AppRow(
+                      leading: Icon(AppIcons.edit, color: colors.gold, size: 20),
+                      title: strings.fontSource,
                     ),
                   ],
                 ),

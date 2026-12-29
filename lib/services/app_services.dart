@@ -6,12 +6,14 @@ import 'alarm_planner.dart';
 import 'alarm_service.dart';
 import 'json_store.dart';
 import 'native_bridge.dart';
+import 'prayer_alerts.dart';
 import 'prayer_log_service.dart';
 import 'prayer_times_service.dart';
 import 'reminder_service.dart';
 import 'ringing_service.dart';
 import 'settings_service.dart';
 import 'sound_library.dart';
+import 'tasbih_service.dart';
 
 /// Every service of the app, created once in main().
 late final AppServices app;
@@ -27,6 +29,8 @@ class AppServices {
     required this.prayerLog,
     required this.adhkar,
     required this.reminders,
+    required this.alerts,
+    required this.tasbih,
   });
 
   final SettingsService settings;
@@ -38,6 +42,8 @@ class AppServices {
   final PrayerLogService prayerLog;
   final AdhkarService adhkar;
   final ReminderService reminders;
+  final PrayerAlerts alerts;
+  final TasbihService tasbih;
 
   static Future<AppServices> load() async {
     tz_data.initializeTimeZones();
@@ -63,6 +69,8 @@ class AppServices {
     await prayerLog.load();
     final adhkar = AdhkarService(store);
     await adhkar.load();
+    final tasbih = TasbihService(store);
+    await tasbih.load();
     return AppServices(
       settings: settings,
       native: native,
@@ -73,6 +81,8 @@ class AppServices {
       prayerLog: prayerLog,
       adhkar: adhkar,
       reminders: ReminderService(settings),
+      alerts: PrayerAlerts(settings: settings, times: times),
+      tasbih: tasbih,
     );
   }
 

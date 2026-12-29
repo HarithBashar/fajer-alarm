@@ -259,7 +259,8 @@ struct AlarmSounds {
 /// one notification sound lasts at most thirty seconds.
 enum NotificationScheduler {
   static let repeats = 4
-  static let limit = 60
+  // Leaves room for the adhan, sunnah and adhkar notifications of the app.
+  static let limit = 40
 
   static func schedule(_ rings: [[String: Any]], sounds: AlarmSounds) async {
     let center = UNUserNotificationCenter.current()

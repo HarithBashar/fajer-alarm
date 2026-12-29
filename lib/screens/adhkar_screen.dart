@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../widgets/controls.dart';
 import '../widgets/motion.dart';
 import '../widgets/page_frame.dart';
+import 'tasbih_screen.dart';
 
 /// The three lists of adhkar with today's progress and their reminders.
 class AdhkarScreen extends StatelessWidget {
@@ -19,14 +20,64 @@ class AdhkarScreen extends StatelessWidget {
     final strings = Strings.of(context);
     final colors = AppColors.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([app.adhkar, app.settings]),
+      listenable: Listenable.merge([app.adhkar, app.settings, app.tasbih]),
       builder: (context, _) => PageFrame(
         title: strings.adhkar,
         children: [
+          // tasbih
+          Reveal(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Pressable(
+                onTap: () => openTasbih(context),
+                child: AppCard(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            center: Alignment(-.35, -.4),
+                            colors: [Colors.white, Color(0xFFF1EDE4), Color(0xFFC9C1B4)],
+                            stops: [0, .55, 1],
+                          ),
+                          boxShadow: [BoxShadow(color: Color(0x40000000), blurRadius: 8, offset: Offset(0, 3))],
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              strings.tasbihOpen,
+                              style: TextStyle(color: colors.text, fontSize: 18, fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              app.tasbih.count == 0
+                                  ? strings.tasbihOpenHint
+                                  : '${app.tasbih.count} · ${strings.strands}: ${app.tasbih.strands}',
+                              style: TextStyle(color: colors.dim, fontSize: 14),
+                            ),
+                          ],
+                        ),
+                      ),
+                      ForwardArrow(size: 18),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           // categories
           for (final (i, category) in DhikrCategory.values.indexed)
             Reveal(
-              index: i,
+              index: i + 1,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Pressable(
@@ -81,6 +132,23 @@ class AdhkarScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  static void openTasbih(BuildContext context) {
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 600),
+        reverseTransitionDuration: const Duration(milliseconds: 400),
+        pageBuilder: (context, animation, _) => const TasbihScreen(),
+        transitionsBuilder: (context, animation, _, child) => FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween(begin: 1.08, end: 1.0).animate(CurvedAnimation(parent: animation, curve: settle)),
+            child: child,
+          ),
+        ),
       ),
     );
   }

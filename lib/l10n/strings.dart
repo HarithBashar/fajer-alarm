@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../models/alarm.dart';
 import '../models/dhikr.dart';
 import '../models/prayer.dart';
+import '../services/hijri.dart';
 
 /// All texts of the app, Arabic and English side by side.
 class Strings {
@@ -254,8 +255,101 @@ class Strings {
   String get acknowledgements => pick('شكر وتقدير', 'Acknowledgements');
   String get adhkarSource => pick('نصوص الأذكار: كتاب حصن المسلم', 'Adhkar: Hisn al-Muslim');
   String get timesSource => pick('مواقيت الصلاة: تقويم مدينة الموصل', 'Prayer times: the Mosul timetable');
+  String get adhanSource => pick(
+    'تكبيرة الأذان: من أذان المسجد الحرام، تسجيلات إسلام ويب',
+    'Adhan takbir: from the adhan of Masjid al-Haram, recordings by IslamWeb',
+  );
+  String get fontSource => pick('الخط: IBM Plex Sans Arabic (رخصة OFL)', 'Font: IBM Plex Sans Arabic (OFL)');
   String get madeIn => pick('صُنع بعناية في الموصل', 'Made with care in Mosul');
   String get back => pick('رجوع', 'Back');
+
+  // hijri calendar
+  String hijriMonth(int month) => isArabic
+      ? const [
+          'محرّم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', //
+          'رجب', 'شعبان', 'رمضان', 'شوّال', 'ذو القعدة', 'ذو الحجة',
+        ][month - 1]
+      : const [
+          'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', //
+          'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qadah', 'Dhu al-Hijjah',
+        ][month - 1];
+  String hijriDate(HijriDate date) => pick(
+    '${date.day} ${hijriMonth(date.month)} ${date.year} هـ',
+    '${date.day} ${hijriMonth(date.month)} ${date.year} AH',
+  );
+  String hijriShort(HijriDate date) => '${date.day} ${hijriMonth(date.month)}';
+  String hijriMonthTitle(int year, int month) => pick('${hijriMonth(month)} $year هـ', '${hijriMonth(month)} $year AH');
+  String get calendar => pick('التقويم والمواقيت', 'Calendar & times');
+  String get calendarHint => pick('التقويم الهجري ومواقيت أي يوم قادم', 'The Hijri calendar and the times of any day');
+  String get comingDays => pick('الأيام السبعة القادمة', 'The next seven days');
+  String get whiteDaysNote => pick('الأيام البيض', 'White days');
+  String get previousMonth => pick('الشهر السابق', 'Previous month');
+  String get nextMonth => pick('الشهر التالي', 'Next month');
+  String get backToToday => pick('اليوم', 'Today');
+  String get hijriAdjust => pick('تعديل التاريخ الهجري', 'Hijri date adjustment');
+  String get hijriAdjustHint => pick(
+    'يعتمد التطبيق تقويم أم القرى. إن كان بداية الشهر في بلدك مختلفة حسب رؤية الهلال، فعدّله بيوم أو يومين.',
+    'The app uses the Umm al-Qura calendar. If months start differently where you live, move it by a day or two.',
+  );
+  String dayShift(int days) => days == 0 ? '0' : (days > 0 ? '+$days' : '$days');
+
+  // adhan
+  String get adhanTitle => pick('تكبيرة الأذان', 'Adhan takbir');
+  String get adhanHint => pick(
+    'عند دخول وقت الصلاة يُسمع «الله أكبر، الله أكبر» من أول الأذان ثم يتوقف.',
+    'When a prayer comes in, the opening "Allahu akbar, Allahu akbar" of the adhan plays, then stops.',
+  );
+  String adhanNow(Prayer value) => pick('حان الآن وقت صلاة ${prayer(value)}', 'It is time for ${prayer(value)}');
+  String get adhanBody => pick('الله أكبر، الله أكبر', 'Allahu akbar, Allahu akbar');
+  String get adhanVoice => pick('الصوت', 'Voice');
+  String adhanVoiceName(String voice) => pick('أذان الحرم $voice', 'Haram adhan $voice');
+  String get listen => pick('استماع', 'Listen');
+
+  // sunnah reminders
+  String get sunnahTitle => pick('النوافل والسنن', 'Sunnah reminders');
+  String sunnahName(String name) => switch (name) {
+    'duha' => pick('صلاة الضحى', 'Duha prayer'),
+    'qiyam' => pick('قيام الليل', 'Night prayer'),
+    'mondayThursday' => pick('صيام الاثنين والخميس', 'Monday and Thursday fasts'),
+    _ => pick('صيام الأيام البيض', 'White days fasts'),
+  };
+  String sunnahHint(String name) => switch (name) {
+    'duha' => pick('بين الشروق والظهر، حين ترتفع الشمس', 'Between sunrise and Dhuhr, once the sun is high'),
+    'qiyam' => pick('عند بداية الثلث الأخير من الليل', 'When the last third of the night begins'),
+    'mondayThursday' => pick('تذكير بعد عشاء الليلة السابقة', 'A reminder after Isha the night before'),
+    _ => pick(
+      '13 و14 و15 من كل شهر هجري، تذكير في الليلة السابقة',
+      '13th to 15th of each Hijri month, the night before',
+    ),
+  };
+  String get duhaBody => pick(
+    'صلاة الضحى: ركعتان تجزئان عن صدقة كل مفاصلك. وقتها الآن حتى قبل الظهر بقليل.',
+    'Two rakahs of Duha stand for a charity for every joint. Its time lasts until shortly before Dhuhr.',
+  );
+  String get qiyamBody => pick(
+    'بدأ الثلث الأخير من الليل، وفيه ينزل ربنا إلى السماء الدنيا. ولو ركعتين قبل الفجر.',
+    'The last third of the night has begun, when our Lord descends to the lowest heaven. Even two rakahs before Fajr.',
+  );
+  String fastTomorrow(String reason) => pick('غدًا $reason', 'Tomorrow: $reason');
+  String get fastBody =>
+      pick('انوِ الصيام، ولا تنسَ السحور فإن فيه بركة.', 'Intend the fast, and do not miss suhoor: it is blessed.');
+  String get fastMonday => pick('الاثنين، يوم يُستحب صيامه', 'Monday, a sunnah fast');
+  String get fastThursday => pick('الخميس، يوم يُستحب صيامه', 'Thursday, a sunnah fast');
+  String fastWhiteDay(HijriDate date) =>
+      pick('${hijriShort(date)}، من الأيام البيض', '${hijriShort(date)}, one of the white days');
+  String get remindersTitle => pick('التذكيرات', 'Reminders');
+
+  // tasbih
+  String get tasbih => pick('المسبحة', 'Tasbih');
+  String get tasbihHint => pick('المس أي مكان لتسبّح', 'Tap anywhere to count');
+  String get beads => pick('حبّة', 'Beads');
+  String get strands => pick('مسبحة كاملة', 'Strands');
+  String get total => pick('المجموع', 'Total');
+  String get resetCount => pick('تصفير العدّاد', 'Reset');
+  String get resetQuestion => pick('تصفير المسبحة؟', 'Reset the tasbih?');
+  String get resetBody => pick('سيُمسح عدد الحبّات والمسابح.', 'The bead and strand counts will be cleared.');
+  String get tasbihOpen => pick('المسبحة الإلكترونية', 'Electronic tasbih');
+  String get tasbihOpenHint => pick('30 لؤلؤة في كل مسبحة', '30 pearls on each strand');
 
   // settings
   String get languageText => pick('اللغة', 'Language');
@@ -266,10 +360,33 @@ class Strings {
   String get city => pick('المدينة', 'City');
   String get cityHint =>
       pick('تتغير المواقيت والمنبّهات والودجت حسب المدينة', 'Prayer times, alarms and widgets follow the city');
+  String get suggestNearest => pick('اقترح أقرب مدينة', 'Suggest the nearest city');
+  String get suggestHint => pick(
+    'يقرأ موقعك التقريبي مرة واحدة عند الضغط فقط، ولا يحفظه.',
+    'Reads your approximate location once, only when you tap, and never stores it.',
+  );
+  String get locating => pick('جارٍ تحديد أقرب مدينة…', 'Finding the nearest city…');
+  String nearestChosen(String city) => pick('تم اختيار $city', '$city selected');
+  String nearestAlready(String city) => pick('أنت في $city بالفعل', 'You are already set to $city');
+  String nearestTooFar(String city, int km) => pick(
+    'أقرب مدينة متاحة هي $city على بعد $km كم. اخترها يدويًا إن أردت.',
+    'The nearest available city is $city, $km km away. Choose it yourself if you want it.',
+  );
+  String get locationDenied => pick(
+    'لم يُمنح إذن الموقع. يمكنك اختيار مدينتك يدويًا.',
+    'Location was not allowed. You can pick your city yourself.',
+  );
+  String get locationDeniedForever => pick(
+    'إذن الموقع مرفوض. فعّله من إعدادات النظام أو اختر مدينتك يدويًا.',
+    'Location is blocked. Turn it on in system Settings or pick your city yourself.',
+  );
+  String get locationOff => pick('خدمة الموقع مغلقة على جهازك.', 'Location services are off on your device.');
+  String get locationFailed =>
+      pick('تعذّر تحديد الموقع. اختر مدينتك يدويًا.', 'Could not get your location. Pick your city yourself.');
   String get chooseCity => pick('اختر مدينتك', 'Choose your city');
   String get cityNote => pick(
-    'التطبيق لا يستخدم الموقع الجغرافي أبدًا. اختر أقرب مدينة إليك وتُضاف مدن أخرى لاحقًا.',
-    'The app never uses your location. Pick the nearest city; more are coming.',
+    'التطبيق لا يتتبّع موقعك. اختر أقرب مدينة إليك، وتُضاف مدن أخرى لاحقًا.',
+    'The app never tracks your location. Pick the nearest city; more are coming.',
   );
   String get sounds => pick('الأصوات', 'Sounds');
   String get openAtLogin => pick('التشغيل مع بدء الجهاز', 'Open at login');

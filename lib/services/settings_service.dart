@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:launch_at_startup/launch_at_startup.dart';
 
 import '../models/dhikr.dart';
+import '../models/prayer.dart';
 import 'json_store.dart';
 
 class Reminder {
@@ -31,6 +32,19 @@ class SettingsService extends ChangeNotifier {
 
   /// False until the language was chosen on the welcome page.
   bool onboarded = false;
+
+  /// Days added to the Umm al-Qura date, to match the local moon sighting.
+  int hijriOffset = 0;
+
+  /// Plays the first takbir of the adhan when these prayers come in.
+  bool adhan = false;
+
+  /// Which recording of the Haram adhan: `1` or `2`.
+  String adhanVoice = '1';
+  Set<Prayer> adhanPrayers = Prayer.values.toSet();
+
+  /// Sunnah reminders, by name: `duha`, `qiyam`, `mondayThursday`, `whiteDays`.
+  Set<String> sunnah = {};
   Map<DhikrCategory, Reminder> reminders = {
     DhikrCategory.waking: const Reminder(enabled: false, hour: 5, minute: 30),
     DhikrCategory.morning: const Reminder(enabled: false, hour: 6, minute: 30),
@@ -49,6 +63,17 @@ class SettingsService extends ChangeNotifier {
     onboarded = json['onboarded'] as bool? ?? false;
     theme = json['theme'] as String? ?? theme;
     cityId = json['cityId'] as String? ?? cityId;
+    hijriOffset = json['hijriOffset'] as int? ?? 0;
+    adhan = json['adhan'] as bool? ?? false;
+    adhanVoice = json['adhanVoice'] == '2' ? '2' : '1';
+    final prayers = json['adhanPrayers'] as List<dynamic>?;
+    if (prayers != null) {
+      adhanPrayers = {
+        for (final p in Prayer.values)
+          if (prayers.contains(p.name)) p,
+      };
+    }
+    sunnah = {...(json['sunnah'] as List<dynamic>? ?? []).cast<String>()};
     final saved = json['reminders'] as Map<String, dynamic>? ?? {};
     for (final category in DhikrCategory.values) {
       final item = saved[category.name] as Map<String, dynamic>?;
@@ -77,6 +102,31 @@ class SettingsService extends ChangeNotifier {
     save();
   }
 
+  void setHijriOffset(int value) {
+    hijriOffset = value;
+    save();
+  }
+
+  void setAdhan(bool value) {
+    adhan = value;
+    save();
+  }
+
+  void setAdhanVoice(String value) {
+    adhanVoice = value;
+    save();
+  }
+
+  void toggleAdhanPrayer(Prayer prayer) {
+    adhanPrayers = adhanPrayers.contains(prayer) ? (adhanPrayers.toSet()..remove(prayer)) : {...adhanPrayers, prayer};
+    save();
+  }
+
+  void setSunnah(String name, bool value) {
+    sunnah = value ? {...sunnah, name} : (sunnah.toSet()..remove(name));
+    save();
+  }
+
   void setTheme(String value) {
     theme = value;
     save();
@@ -94,6 +144,11 @@ class SettingsService extends ChangeNotifier {
       'theme': theme,
       'cityId': cityId,
       'onboarded': onboarded,
+      'hijriOffset': hijriOffset,
+      'adhan': adhan,
+      'adhanVoice': adhanVoice,
+      'adhanPrayers': [for (final p in adhanPrayers) p.name],
+      'sunnah': sunnah.toList(),
       'reminders': {
         for (final entry in reminders.entries)
           entry.key.name: {'enabled': entry.value.enabled, 'hour': entry.value.hour, 'minute': entry.value.minute},

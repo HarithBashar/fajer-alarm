@@ -42,8 +42,8 @@ class FajerApp extends StatelessWidget {
           'dark' => ThemeMode.dark,
           _ => ThemeMode.system,
         },
-        theme: materialTheme(AppColors.morning),
-        darkTheme: materialTheme(AppColors.night),
+        theme: materialTheme(AppColors.morning, app.settings.effectiveLanguage),
+        darkTheme: materialTheme(AppColors.night, app.settings.effectiveLanguage),
         themeAnimationDuration: const Duration(milliseconds: 500),
         builder: (context, child) {
           final colors = AppColors.of(context);
@@ -79,13 +79,13 @@ class FajerApp extends StatelessWidget {
               ],
             ),
           );
-          // Every system font, but the same digits everywhere.
+          // The bundled Arabic face in Arabic, the system's own in English.
           final themed = DefaultTextStyle.merge(
-            style: TextStyle(color: colors.text),
+            style: TextStyle(color: colors.text, fontFamily: fontFor(app.settings.effectiveLanguage)),
             child: content,
           );
           if (uiStyle != UiStyle.windows) return themed;
-          return fluent.FluentTheme(data: fluentTheme(colors), child: themed);
+          return fluent.FluentTheme(data: fluentTheme(colors, app.settings.effectiveLanguage), child: themed);
         },
         home: AnimatedSwitcher(
           duration: const Duration(milliseconds: 700),
@@ -119,7 +119,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     app.reminders.onOpen = openAdhkar;
     app.native.onShared = importShared;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      app.reminders.start();
+      app.reminders.start().then((_) => app.alerts.sync());
+      app.alerts.start();
       importShared();
     });
   }
@@ -177,37 +178,39 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
     // macos
     if (uiStyle == UiStyle.macos) {
-      return Row(
-        children: [
-          ClipRect(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-              child: Container(
-                width: 220,
-                color: colors.isDark ? const Color(0x33000000) : const Color(0x66FFFFFF),
-                padding: const EdgeInsets.fromLTRB(10, 52, 10, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 10, bottom: 10),
-                      child: Text(
-                        strings.appName,
-                        style: TextStyle(color: colors.dim, fontSize: 12, fontWeight: FontWeight.w600),
+      // Material above the whole row: texts outside one get Flutter's yellow underline.
+      return Material(
+        type: MaterialType.transparency,
+        child: Row(
+          children: [
+            ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                child: Container(
+                  width: 220,
+                  color: colors.isDark ? const Color(0x33000000) : const Color(0x66FFFFFF),
+                  padding: const EdgeInsets.fromLTRB(10, 52, 10, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 10, bottom: 10),
+                        child: Text(
+                          strings.appName,
+                          style: TextStyle(color: colors.dim, fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
                       ),
-                    ),
-                    for (final (i, tab) in tabs.indexed)
-                      SidebarItem(label: tab.$1, icon: tab.$2, selected: i == index, onTap: () => select(i)),
-                  ],
+                      for (final (i, tab) in tabs.indexed)
+                        SidebarItem(label: tab.$1, icon: tab.$2, selected: i == index, onTap: () => select(i)),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          Container(width: .7, color: colors.cardLine),
-          Expanded(
-            child: Material(type: MaterialType.transparency, child: body),
-          ),
-        ],
+            Container(width: .7, color: colors.cardLine),
+            Expanded(child: body),
+          ],
+        ),
       );
     }
 
@@ -328,6 +331,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     app.ringing.refresh();
     app.adhkar.startDay();
     app.alarms.reschedule();
+    app.alerts.sync();
     importShared();
   }
 

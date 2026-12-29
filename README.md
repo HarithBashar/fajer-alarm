@@ -76,7 +76,7 @@ Widgets are built inline, top to bottom, inside `build`, with a short `// sectio
 
 ## المصادر والحقوق · Sources and rights
 
-- Mosul and Duhok prayer times: transcribed from the timetables supplied by the project owner.
+- Mosul, Duhok and Erbil prayer times: transcribed from the timetables supplied by the project owner.
 - Adhkar: *Hisn al-Muslim* by Saeed bin Ali bin Wahf Al-Qahtani. `tool/build_adhkar.py` documents the only changes made: brackets removed, the evening wording and repeat notes split out, and one repeat count corrected to match its own text.
 - The two Fajr sounds in `assets/sounds/fajr_*.mp3` were supplied by the project owner.
 - The five tones are synthesised by `tool/build_tones.py` and are part of this project.

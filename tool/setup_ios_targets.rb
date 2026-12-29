@@ -32,6 +32,17 @@ unless strings
 end
 project.root_object.known_regions = (project.root_object.known_regions | %w[ar en])
 
+# the adhan takbirs, which notifications can only play from the app bundle
+stale = runner_group.files.find { |f| f.path == 'adhan_takbir.caf' }
+if stale
+  runner.resources_build_phase.remove_file_reference(stale)
+  stale.remove_from_project
+end
+%w[adhan_haram_1.caf adhan_haram_2.caf].each do |name|
+  ref = add_file(runner_group, runner, name)
+  runner.resources_build_phase.add_file_reference(ref, true) unless runner.resources_build_phase.files_references.include?(ref)
+end
+
 runner.build_configurations.each do |config|
   s = config.build_settings
   s['CODE_SIGN_ENTITLEMENTS'] = 'Runner/Runner.entitlements'

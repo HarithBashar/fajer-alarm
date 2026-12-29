@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../models/prayer.dart';
 import '../services/app_services.dart';
+import '../services/hijri.dart';
 import '../theme/app_icons.dart';
 import '../theme/app_theme.dart';
 import '../widgets/controls.dart';
 import '../widgets/motion.dart';
 import '../widgets/page_frame.dart';
+import 'calendar_screen.dart';
 
 /// Marks today's prayers and grows the week's prayer tree.
 class PrayersScreen extends StatelessWidget {
@@ -21,7 +23,7 @@ class PrayersScreen extends StatelessWidget {
     final colors = AppColors.of(context);
     final log = app.prayerLog;
     return ListenableBuilder(
-      listenable: log,
+      listenable: Listenable.merge([log, app.settings]),
       builder: (context, _) {
         final now = app.times.now();
         final calendarDay = DateTime(now.year, now.month, now.day);
@@ -43,7 +45,11 @@ class PrayersScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(
                   children: [
-                    AppRow(title: strings.today, subtitle: strings.date(today)),
+                    AppRow(
+                      title: strings.today,
+                      subtitle:
+                          '${strings.date(today)}\n${strings.hijriDate(Hijri(app.settings.hijriOffset).of(today))}',
+                    ),
                     for (final prayer in Prayer.values) ...[
                       const RowDivider(),
                       PrayerCheckRow(
@@ -55,6 +61,23 @@ class PrayersScreen extends StatelessWidget {
                       ),
                     ],
                   ],
+                ),
+              ),
+            ),
+
+            // calendar and the coming days
+            const SizedBox(height: 14),
+            Reveal(
+              index: 1,
+              child: AppCard(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: AppRow(
+                  leading: Icon(AppIcons.calendar, color: colors.gold, size: 22),
+                  title: strings.calendar,
+                  subtitle: strings.calendarHint,
+                  trailing: const ForwardArrow(),
+                  onTap: () =>
+                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CalendarScreen())),
                 ),
               ),
             ),

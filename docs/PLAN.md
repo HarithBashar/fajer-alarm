@@ -132,3 +132,10 @@ README بالعربي والإنكليزي، ورخصة، ودليل لإضاف�
 - تحويل فيديو إلى صوت.
 - البوصلة والاهتزاز في شاشة القبلة.
 - واجهة Windows والعمل من شريط النظام.
+
+### Added 2026-12-18
+- Hijri calendar (Umm al-Qura with a -2..+2 day adjustment) on the prayers page, a calendar page with any day's times and the next seven days, and the Hijri date on the Android and iOS widgets.
+- Optional adhan takbir at prayer times (opening "Allahu akbar, Allahu akbar" of two Masjid al-Haram recordings from IslamWeb, switchable in Settings), chosen per prayer.
+- Sunnah reminders: Duha, the last third of the night, Monday/Thursday and white-day fasts (skipped in Ramadan, Eid and Tashreeq).
+- Electronic tasbih: pearls on a 30-bead string, every fifth one golden, strands and totals kept.
+- IBM Plex Sans Arabic bundled as the Arabic font (OFL).

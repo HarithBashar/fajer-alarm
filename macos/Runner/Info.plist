@@ -28,5 +28,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationUsageDescription</key>
+	<string>يستخدم التطبيق موقعك التقريبي مرة واحدة عند الضغط على «اقترح أقرب مدينة» فقط، ولا يحفظه. Fajer Alarm reads your approximate location once, only when you tap Suggest nearest city, and never stores it.</string>
 </dict>
 </plist>

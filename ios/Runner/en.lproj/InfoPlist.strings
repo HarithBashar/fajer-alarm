@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "Fajer Alarm";
+"NSLocationWhenInUseUsageDescription" = "Fajer Alarm reads your approximate location once, only when you tap Suggest nearest city, and never stores it.";

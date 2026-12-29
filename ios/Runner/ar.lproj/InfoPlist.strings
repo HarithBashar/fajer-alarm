@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "منبّه الفجر";
+"NSLocationWhenInUseUsageDescription" = "يستخدم التطبيق موقعك التقريبي مرة واحدة عند الضغط على «اقترح أقرب مدينة» فقط، ولا يحفظه.";

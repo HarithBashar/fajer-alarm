@@ -67,14 +67,25 @@ class AppColors {
   static AppColors of(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? night : morning;
 }
 
-/// Text of the adhkar: a naskh face with room for the vowel marks.
+/// The app's Arabic face, bundled so it looks the same on every system. It
+/// carries its own Latin letters and Western digits too.
+const String arabicFont = 'IBMPlexSansArabic';
+
+/// The font for [language]: the bundled Arabic face, or the system's own for
+/// English (Segoe UI on Windows).
+String? fontFor(String language) => language == 'ar' ? arabicFont : (uiStyle == UiStyle.windows ? 'Segoe UI' : null);
+
+/// Text of the adhkar: a naskh face with room for the vowel marks. It names
+/// the system naskh faces itself, so it does not take the app's sans face.
 const TextStyle naskh = TextStyle(
-  fontFamilyFallback: ['Geeza Pro', 'Noto Naskh Arabic', 'Sakkal Majalla', 'Traditional Arabic'],
+  fontFamily: 'Geeza Pro',
+  fontFamilyFallback: ['Noto Naskh Arabic', 'Sakkal Majalla', 'Traditional Arabic'],
   fontSize: 21,
   height: 2,
 );
 
-ThemeData materialTheme(AppColors colors) {
+ThemeData materialTheme(AppColors colors, String language) {
+  final font = fontFor(language);
   final brightness = colors.isDark ? Brightness.dark : Brightness.light;
   final scheme = ColorScheme.fromSeed(seedColor: const Color(0xFFD9A441), brightness: brightness).copyWith(
     primary: colors.gold,
@@ -98,18 +109,36 @@ ThemeData materialTheme(AppColors colors) {
       UiStyle.windows => TargetPlatform.windows,
       UiStyle.android => TargetPlatform.android,
     },
-    fontFamily: uiStyle == UiStyle.windows ? 'Segoe UI' : null,
+    fontFamily: font,
     cupertinoOverrideTheme: CupertinoThemeData(
       brightness: brightness,
+      textTheme: cupertinoText(font),
       primaryColor: colors.gold,
       scaffoldBackgroundColor: Colors.transparent,
     ),
   );
 }
 
-fluent.FluentThemeData fluentTheme(AppColors colors) => fluent.FluentThemeData(
+/// Cupertino widgets keep their own text styles, so they are given the font too.
+CupertinoTextThemeData? cupertinoText(String? font) {
+  if (font == null) return null;
+  const base = CupertinoTextThemeData();
+  TextStyle withFont(TextStyle style) => style.copyWith(fontFamily: font);
+  return base.copyWith(
+    textStyle: withFont(base.textStyle),
+    actionTextStyle: withFont(base.actionTextStyle),
+    tabLabelTextStyle: withFont(base.tabLabelTextStyle),
+    navTitleTextStyle: withFont(base.navTitleTextStyle),
+    navLargeTitleTextStyle: withFont(base.navLargeTitleTextStyle),
+    navActionTextStyle: withFont(base.navActionTextStyle),
+    pickerTextStyle: withFont(base.pickerTextStyle),
+    dateTimePickerTextStyle: withFont(base.dateTimePickerTextStyle),
+  );
+}
+
+fluent.FluentThemeData fluentTheme(AppColors colors, String language) => fluent.FluentThemeData(
   brightness: colors.isDark ? Brightness.dark : Brightness.light,
-  fontFamily: 'Segoe UI',
+  fontFamily: fontFor(language) ?? 'Segoe UI',
   scaffoldBackgroundColor: Colors.transparent,
   accentColor: fluent.AccentColor.swatch({
     'darkest': colors.gold,

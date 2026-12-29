@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tray_manager/tray_manager.dart' as tray;
 import 'package:window_manager/window_manager.dart';
@@ -10,6 +12,10 @@ import 'services/app_services.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The bundled font's license, listed with the libraries' licenses.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['IBM Plex Sans Arabic'], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
   app = await AppServices.load();
   runApp(const FajerApp());
   // Rings even while the first-launch welcome page is showing.

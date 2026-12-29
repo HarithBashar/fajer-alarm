@@ -30,5 +30,21 @@
     "longitude": 42.948,
     "times": "assets/data/prayer_times_duhok.json",
     "declination": 5.6
+  },
+  {
+    "id": "erbil",
+    "name": {
+      "ar": "أربيل",
+      "en": "Erbil"
+    },
+    "country": {
+      "ar": "العراق",
+      "en": "Iraq"
+    },
+    "timezone": "Asia/Baghdad",
+    "latitude": 36.191,
+    "longitude": 44.009,
+    "times": "assets/data/prayer_times_erbil.json",
+    "declination": 5.7
   }
 ]
